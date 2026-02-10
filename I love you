@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Keiry 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ffe4e1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Segoe UI", cursive, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px 30px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+        max-width: 320px;
+        width: 90%;
+        position: relative;
+    }
+
+    h1 {
+        color: #ff4f81;
+        margin-bottom: 10px;
+        font-size: 2em;
+    }
+
+    p {
+        color: #444;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 80px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: absolute;
+    }
+
+    #yesBtn {
+        background: linear-gradient(135deg, #ff4f81, #ff7eb3);
+        color: white;
+        left: 50%;
+        transform: translateX(-110%);
+    }
+
+    #noBtn {
+        background: #eee;
+        color: #666;
+        left: 50%;
+        transform: translateX(10%);
+    }
+
+    #message {
+        margin-top: 25px;
+        font-size: 1.6em;
+        color: #ff4f81;
+        display: none;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        color: #ff4f81;
+        font-size: 20px;
+        animation: floatUp 4s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-800px) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey Keiry 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="message">I Love You 💘✨</div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Make "No" dodge
+    function moveNoButton() {
+        const card = document.querySelector(".card");
+        const cardRect = card.getBoundingClientRect();
+
+        const maxX = cardRect.width - noBtn.offsetWidth;
+        const maxY = 60;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // Yes button celebration
+    yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        startHearts();
+    });
+
+    // Heart confetti
+    function startHearts() {
+        for (let i = 0; i < 80; i++) {
+            setTimeout(createHeart, i * 50);
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-20px";
+        heart.style.fontSize = 16 + Math.random() * 25 + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+</script>
+
+</body>
+</html>
